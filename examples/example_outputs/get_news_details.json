@@ -1,0 +1,45 @@
+{
+  "tool": "get_news_details",
+  "status": "success",
+  "token": null,
+  "data": {
+    "news_id": "eqn_fixture_1",
+    "title": "HBAR ecosystem partnership announced",
+    "content": "A new HBAR ecosystem partnership was announced.",
+    "source": "fixture_news",
+    "published_at": "2026-12-04T01:29:00.979619Z",
+    "url": "https://example.invalid/news/1",
+    "related_tokens": [
+      "HBAR"
+    ],
+    "related_protocols": [
+      "example_protocol"
+    ],
+    "event_type": "partnership",
+    "retrieved_at": "2026-12-04T01:49:00.979619Z",
+    "channels": [
+      "main"
+    ],
+    "body": "Full fixture article body.",
+    "source_url": "https://example.invalid/source/1",
+    "images": [],
+    "telegram": [],
+    "structured_data": {
+      "fixture": true
+    },
+    "ai": null
+  },
+  "metadata": {
+    "source": "fixture_news",
+    "retrieved_at": "2026-12-04T01:49:01.012097Z",
+    "data_timestamp": "2026-12-04T01:29:00.979619Z",
+    "stale": false,
+    "age_seconds": 1200.032478,
+    "extra": {
+      "cache_hit": false,
+      "cache_age_seconds": 0.0,
+      "news_id": "eqn_fixture_1"
+    }
+  },
+  "errors": []
+}

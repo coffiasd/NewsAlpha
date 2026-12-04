@@ -1,0 +1,53 @@
+{
+  "tool": "get_global_market_regime",
+  "status": "success",
+  "token": "HBAR",
+  "data": {
+    "target_token": "HBAR",
+    "time_range": "24h",
+    "btc_price_usd": 93643.95540414964,
+    "btc_change_1h_pct": 0.12,
+    "btc_change_24h_pct": 3.9656668045004664,
+    "eth_price_usd": 3200.0,
+    "eth_change_1h_pct": 0.08,
+    "eth_change_24h_pct": 1.4,
+    "total_market_cap_usd": 3200000000000.0,
+    "total_market_cap_change_24h_pct": 1.1,
+    "btc_dominance_pct": 54.2,
+    "btc_dominance_change_24h_pct": 0.15,
+    "market_volatility_pct": 2.4,
+    "target_btc_correlation": 0.9999999177842015,
+    "correlation_lookback": "24h",
+    "correlation_sample_size": 24,
+    "target_relative_performance_pct": 0.30118812663153804,
+    "regime": "risk_on",
+    "regime_reasons": [
+      "btc_change_24h_pct=3.97%",
+      "eth_change_24h_pct=1.40%",
+      "total_market_cap_change_24h_pct=1.10%",
+      "market_volatility_pct=2.40%"
+    ],
+    "metrics_used": [
+      "btc_change_24h_pct",
+      "eth_change_24h_pct",
+      "total_market_cap_change_24h_pct",
+      "market_volatility_pct"
+    ]
+  },
+  "metadata": {
+    "source": "fixture_global_market",
+    "retrieved_at": "2026-12-04T01:49:01.013812Z",
+    "data_timestamp": "2026-12-04T01:49:00.979758Z",
+    "stale": false,
+    "age_seconds": 0.034054,
+    "extra": {
+      "cache_hit": false,
+      "cache_age_seconds": 0.0,
+      "provider": "fixture_global_market",
+      "time_range": "24h",
+      "correlation_lookback": "24h",
+      "correlation_sample_size": 24
+    }
+  },
+  "errors": []
+}

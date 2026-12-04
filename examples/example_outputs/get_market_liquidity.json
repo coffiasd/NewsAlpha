@@ -1,0 +1,48 @@
+{
+  "tool": "get_market_liquidity",
+  "status": "success",
+  "token": "HBAR",
+  "data": {
+    "venue": "fixture_cex",
+    "pair": "HBAR/USDT",
+    "market_type": "cex_orderbook",
+    "trade_size_usd": 50000.0,
+    "best_bid_usd": 0.099,
+    "best_ask_usd": 0.0991,
+    "spread_bps": 10.095911155980716,
+    "bid_depth_usd": 59320.0,
+    "ask_depth_usd": 54573.0,
+    "order_book_imbalance": 0.04167947108250727,
+    "buy_volume_24h_usd": 1200000.0,
+    "sell_volume_24h_usd": 900000.0,
+    "buy_sell_volume_ratio": 1.3333333333333333,
+    "volume_24h_usd": 2100000.0,
+    "estimated_slippage_pct": 0.12211789633727839,
+    "slippage_buy_pct": 0.11771746445398126,
+    "slippage_sell_pct": 0.12211789633727839,
+    "price_impact_pct": null,
+    "available_liquidity_usd": 113893.0,
+    "liquidity_change_24h_pct": 3.2,
+    "pool_reserves": null,
+    "pool_tvl_usd": null,
+    "pool_volume_24h_usd": null,
+    "swap_quote": null
+  },
+  "metadata": {
+    "source": "fixture_cex",
+    "retrieved_at": "2026-12-04T01:49:01.013233Z",
+    "data_timestamp": "2026-12-04T01:49:00.979703Z",
+    "stale": false,
+    "age_seconds": 0.03353,
+    "extra": {
+      "cache_hit": false,
+      "cache_age_seconds": 0.0,
+      "provider": "fixture_liquidity",
+      "venue": "fixture_cex",
+      "pair": "HBAR/USDT",
+      "market_type": "cex_orderbook",
+      "trade_size_usd": 50000.0
+    }
+  },
+  "errors": []
+}

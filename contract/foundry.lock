@@ -1,0 +1,8 @@
+{
+  "lib/hedera-forking": {
+    "tag": {
+      "name": "v0.1.2",
+      "rev": "1de85d382e44170f974cb6de2ff211fecbc88b37"
+    }
+  }
+}

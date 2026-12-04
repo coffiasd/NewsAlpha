@@ -1,0 +1,11 @@
+{
+  "source": "vault_export",
+  "equity_usd": 300.0,
+  "cash_usd": 300.0,
+  "positions": [],
+  "daily_remaining_usd": 50.0,
+  "max_trade_usd": 5.0,
+  "max_open_positions": 3,
+  "drawdown_pct": 0.0,
+  "vault_paused": false
+}

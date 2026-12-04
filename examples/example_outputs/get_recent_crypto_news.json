@@ -1,0 +1,65 @@
+{
+  "tool": "get_recent_crypto_news",
+  "status": "success",
+  "token": "HBAR",
+  "data": {
+    "items": [
+      {
+        "news_id": "eqn_fixture_1",
+        "title": "HBAR ecosystem partnership announced",
+        "content": "A new HBAR ecosystem partnership was announced.",
+        "source": "fixture_news",
+        "published_at": "2026-12-04T01:29:00.979619Z",
+        "url": "https://example.invalid/news/1",
+        "related_tokens": [
+          "HBAR"
+        ],
+        "related_protocols": [
+          "example_protocol"
+        ],
+        "event_type": "partnership",
+        "retrieved_at": "2026-12-04T01:49:00.979619Z",
+        "channels": [
+          "main"
+        ]
+      },
+      {
+        "news_id": "eqn_fixture_3",
+        "title": "HBAR deposit/withdrawal suspension",
+        "content": "A Korean exchange temporarily suspended HBAR deposits.",
+        "source": "fixture_exchange",
+        "published_at": "2026-12-03T23:49:00.979619Z",
+        "url": "https://example.invalid/news/3",
+        "related_tokens": [
+          "HBAR"
+        ],
+        "related_protocols": [],
+        "event_type": "wallet",
+        "retrieved_at": "2026-12-04T01:49:00.979619Z",
+        "channels": [
+          "korea"
+        ]
+      }
+    ],
+    "count": 2,
+    "requested_limit": 5,
+    "time_range": "30d",
+    "deduplicated_count": 1
+  },
+  "metadata": {
+    "source": "fixture_news",
+    "retrieved_at": "2026-12-04T01:49:01.011784Z",
+    "data_timestamp": "2026-12-04T01:29:00.979619Z",
+    "stale": false,
+    "age_seconds": 1200.032165,
+    "extra": {
+      "cache_hit": false,
+      "cache_age_seconds": 0.0,
+      "raw_count": 3,
+      "deduplicated_count": 1,
+      "time_range": "30d",
+      "requested_limit": 5
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,55 @@
+{
+  "tool": "get_token_onchain_activity",
+  "status": "partial",
+  "token": "HBAR",
+  "data": {
+    "network": "hedera",
+    "token": "HBAR",
+    "time_range": "24h",
+    "timestamp": "2026-12-04T01:48:00.979736Z",
+    "total_transfer_count": 12500,
+    "large_transfer_count": 14,
+    "large_transfer_threshold_usd": 100000.0,
+    "large_transfer_volume_token": 8500000.0,
+    "large_transfer_volume_usd": 850000.0,
+    "whale_netflow_usd": null,
+    "dex_buy_volume_usd": 420000.0,
+    "dex_sell_volume_usd": 310000.0,
+    "active_traders": 2350,
+    "new_holders": 480,
+    "liquidity_additions_usd": 120000.0,
+    "liquidity_removals_usd": 45000.0,
+    "lp_liquidity_change_usd": 75000.0,
+    "methodology": {
+      "large_transfer_threshold_usd": 100000,
+      "whale_labels": "not available; transfer direction is not buy/sell",
+      "dex_source": "fixture"
+    }
+  },
+  "metadata": {
+    "source": "hedera",
+    "retrieved_at": "2026-12-04T01:49:01.013402Z",
+    "data_timestamp": "2026-12-04T01:48:00.979736Z",
+    "stale": false,
+    "age_seconds": 60.033666,
+    "extra": {
+      "cache_hit": false,
+      "cache_age_seconds": 0.0,
+      "provider": "fixture_onchain",
+      "network": "hedera",
+      "methodology": {
+        "large_transfer_threshold_usd": 100000,
+        "whale_labels": "not available; transfer direction is not buy/sell",
+        "dex_source": "fixture"
+      }
+    }
+  },
+  "errors": [
+    {
+      "code": "whale_labels_unavailable",
+      "message": "whale netflow requires a defined, reliable address-label methodology; it is not inferred from large transfers",
+      "retryable": false,
+      "source": "hedera"
+    }
+  ]
+}

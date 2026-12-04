@@ -1,0 +1,43 @@
+{
+  "tool": "get_token_market_data",
+  "status": "success",
+  "token": "HBAR",
+  "data": {
+    "token": "HBAR",
+    "timeframe": "1h",
+    "lookback": "24h",
+    "quote_currency": "USD",
+    "current_price_usd": 0.1099564,
+    "change_1h_pct": 0.1411183549944021,
+    "change_4h_pct": 0.13554622286479848,
+    "change_24h_pct": 0.1426688129982029,
+    "high_24h_usd": 0.11376781,
+    "low_24h_usd": 0.10817617,
+    "volume_24h_usd": 31971.059841696573,
+    "volume_change_24h_pct": 4.557583895702722,
+    "rsi_14": 46.22504000835571,
+    "ema_20_usd": 0.11030667366561771,
+    "ema_50_usd": 0.10925398187242673,
+    "atr_14_usd": 0.00305,
+    "vwap_usd": 0.11099395788194445,
+    "candle_count": 120,
+    "ohlcv": null
+  },
+  "metadata": {
+    "source": "fixture_price",
+    "retrieved_at": "2026-12-04T01:49:01.013023Z",
+    "data_timestamp": "2026-12-04T01:00:00Z",
+    "stale": false,
+    "age_seconds": 2941.013023,
+    "extra": {
+      "cache_hit": false,
+      "cache_age_seconds": 0.0,
+      "timeframe": "1h",
+      "lookback": "24h",
+      "candle_count": 120,
+      "quote_currency": "USD",
+      "include_ohlcv": false
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#0B1220"/>
+<defs><marker id="arrow-34D399" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34D399"/></marker><marker id="arrow-5E7594" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E7594"/></marker><marker id="arrow-38BDF8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker><marker id="arrow-A78BFA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/></marker><marker id="arrow-22D3EE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22D3EE"/></marker><marker id="arrow-FBBF24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/></marker></defs>
+<text x="96" y="110" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#A78BFA" fill-opacity="1.0" font-weight="600" letter-spacing="3" text-anchor="start">02 · INTELLIGENCE LAYER</text>
+<text x="96" y="168" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="44" fill="#E8EEF9" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">5 dimensions, 6 tools</text>
+<text x="96" y="206" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="16" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">The planner fetches only what the event needs, then scores how much to trust the result.</text>
+<text x="112" y="254" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" fill="#9DB0CC" fill-opacity="1.0" font-weight="600" letter-spacing="2" text-anchor="start">DIMENSION &amp; QUESTION</text>
+<text x="440" y="254" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" fill="#9DB0CC" fill-opacity="1.0" font-weight="600" letter-spacing="2" text-anchor="start">TOOL / SOURCE</text>
+<text x="1060" y="254" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" fill="#9DB0CC" fill-opacity="1.0" font-weight="600" letter-spacing="2" text-anchor="start">SIGNALS</text>
+<text x="1520" y="254" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" fill="#9DB0CC" fill-opacity="1.0" font-weight="600" letter-spacing="2" text-anchor="start">WEIGHT</text>
+<rect x="80" y="272" width="1760" height="100" rx="14" fill="#22D3EE" fill-opacity="0.05" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="1.2"/>
+<rect x="80" y="286" width="4" height="72" rx="2" fill="#22D3EE"/>
+<text x="112" y="314" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#E8EEF9" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">News</text>
+<text x="112" y="342" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="0.9" font-weight="normal" letter-spacing="0" text-anchor="start">What happened?</text>
+<text x="440" y="314" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#E8EEF9" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">get_recent_crypto_news · get_news_details</text>
+<text x="440" y="342" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">EQN News · channel 11</text>
+<text x="1060" y="318" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">headline · body · event type · related tokens</text>
+<text x="1520" y="318" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#22D3EE" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">20%</text>
+<rect x="1520" y="332" width="240" height="8" rx="4" fill="#22D3EE" fill-opacity="0.15"/>
+<rect x="1520" y="332" width="48.0" height="8" rx="4" fill="#22D3EE" fill-opacity="0.9"/>
+<rect x="80" y="384" width="1760" height="100" rx="14" fill="#FBBF24" fill-opacity="0.05" stroke="#FBBF24" stroke-opacity="0.22" stroke-width="1.2"/>
+<rect x="80" y="398" width="4" height="72" rx="2" fill="#FBBF24"/>
+<text x="112" y="426" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#E8EEF9" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">Price</text>
+<text x="112" y="454" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="0.9" font-weight="normal" letter-spacing="0" text-anchor="start">Is the market confirming?</text>
+<text x="440" y="426" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#E8EEF9" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">get_token_market_data</text>
+<text x="440" y="454" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">Binance → Kraken / OKX</text>
+<text x="1060" y="430" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">spot · EMA20/50 · ATR · 24h change</text>
+<text x="1520" y="430" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#FBBF24" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">30%</text>
+<rect x="1520" y="444" width="240" height="8" rx="4" fill="#FBBF24" fill-opacity="0.15"/>
+<rect x="1520" y="444" width="72.0" height="8" rx="4" fill="#FBBF24" fill-opacity="0.9"/>
+<rect x="80" y="496" width="1760" height="100" rx="14" fill="#34D399" fill-opacity="0.05" stroke="#34D399" stroke-opacity="0.22" stroke-width="1.2"/>
+<rect x="80" y="510" width="4" height="72" rx="2" fill="#34D399"/>
+<text x="112" y="538" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#E8EEF9" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">Liquidity</text>
+<text x="112" y="566" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="0.9" font-weight="normal" letter-spacing="0" text-anchor="start">Can we execute cleanly?</text>
+<text x="440" y="538" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#E8EEF9" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">get_market_liquidity</text>
+<text x="440" y="566" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">Binance order book</text>
+<text x="1060" y="542" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">depth · spread · slippage · price impact</text>
+<text x="1520" y="542" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#34D399" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">20%</text>
+<rect x="1520" y="556" width="240" height="8" rx="4" fill="#34D399" fill-opacity="0.15"/>
+<rect x="1520" y="556" width="48.0" height="8" rx="4" fill="#34D399" fill-opacity="0.9"/>
+<rect x="80" y="608" width="1760" height="100" rx="14" fill="#A78BFA" fill-opacity="0.05" stroke="#A78BFA" stroke-opacity="0.22" stroke-width="1.2"/>
+<rect x="80" y="622" width="4" height="72" rx="2" fill="#A78BFA"/>
+<text x="112" y="650" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#E8EEF9" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">On-chain</text>
+<text x="112" y="678" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="0.9" font-weight="normal" letter-spacing="0" text-anchor="start">Who is moving size?</text>
+<text x="440" y="650" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#E8EEF9" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">get_token_onchain_activity</text>
+<text x="440" y="678" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">Hedera Mirror Node · v1 partial</text>
+<text x="1060" y="654" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">large HBAR transfers · transfer flow</text>
+<text x="1520" y="654" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#A78BFA" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">15%</text>
+<rect x="1520" y="668" width="240" height="8" rx="4" fill="#A78BFA" fill-opacity="0.15"/>
+<rect x="1520" y="668" width="36.0" height="8" rx="4" fill="#A78BFA" fill-opacity="0.9"/>
+<rect x="80" y="720" width="1760" height="100" rx="14" fill="#38BDF8" fill-opacity="0.05" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.2"/>
+<rect x="80" y="734" width="4" height="72" rx="2" fill="#38BDF8"/>
+<text x="112" y="762" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#E8EEF9" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">Global</text>
+<text x="112" y="790" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="0.9" font-weight="normal" letter-spacing="0" text-anchor="start">Is the backdrop supportive?</text>
+<text x="440" y="762" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#E8EEF9" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">get_global_market_regime</text>
+<text x="440" y="790" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">CoinGecko /global + /coins/markets</text>
+<text x="1060" y="766" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="14" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">BTC trend · risk_on / risk_off · dominance</text>
+<text x="1520" y="766" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="20" fill="#38BDF8" fill-opacity="1.0" font-weight="700" letter-spacing="0" text-anchor="start">15%</text>
+<rect x="1520" y="780" width="240" height="8" rx="4" fill="#38BDF8" fill-opacity="0.15"/>
+<rect x="1520" y="780" width="36.0" height="8" rx="4" fill="#38BDF8" fill-opacity="0.9"/>
+<text x="96" y="862" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="600" letter-spacing="2" text-anchor="start">How the five combine</text>
+<rect x="80" y="886" width="540" height="104" rx="16" fill="#34D399" fill-opacity="0.06" stroke="#34D399" stroke-opacity="0.3" stroke-width="1.2"/>
+<text x="106" y="920" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="17" fill="#E8EEF9" fill-opacity="1.0" font-weight="600" letter-spacing="0" text-anchor="start">Per-dimension status</text>
+<text x="106" y="946" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">success · partial · unavailable</text>
+<text x="106" y="968" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">stale data counts as partial</text>
+<rect x="680" y="886" width="520" height="104" rx="16" fill="#FBBF24" fill-opacity="0.06" stroke="#FBBF24" stroke-opacity="0.3" stroke-width="1.2"/>
+<text x="706" y="920" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="17" fill="#E8EEF9" fill-opacity="1.0" font-weight="600" letter-spacing="0" text-anchor="start">Weighted data_quality</text>
+<text x="706" y="946" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">0.0 – 1.0 coverage score</text>
+<text x="706" y="968" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">weights 30 / 20 / 20 / 15 / 15</text>
+<rect x="1260" y="886" width="580" height="104" rx="16" fill="#38BDF8" fill-opacity="0.06" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.2"/>
+<text x="1286" y="920" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="17" fill="#E8EEF9" fill-opacity="1.0" font-weight="600" letter-spacing="0" text-anchor="start">Feeds the decision</text>
+<text x="1286" y="946" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">Analyst → Critic → Decision</text>
+<text x="1286" y="968" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="1.0" font-weight="normal" letter-spacing="0" text-anchor="start">low quality → HOLD / reject</text>
+<path d="M620,938 L680,938" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-34D399)"/>
+<path d="M1200,938 L1260,938" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-FBBF24)"/>
+<text x="960" y="1040" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="13" fill="#9DB0CC" fill-opacity="0.85" font-weight="normal" letter-spacing="0" text-anchor="middle">Planner by event type:  price-driven → no news fetch   ·   news-driven → all five   ·   unknown → four</text>
+</svg>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NewsAlpha — Smart Trading Demo</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0d1524;
+      --panel-2: #111c30;
+      --line: #1e2c45;
+      --text: #e8eefc;
+      --muted: #8da0c2;
+      --green: #43e08b;
+      --red: #ff6b81;
+      --yellow: #ffd166;
+      --cyan: #5ad7ff;
+      --purple: #c792ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -10%, #12294a 0%, transparent 55%),
+        radial-gradient(700px 400px at 110% 10%, #251639 0%, transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1500px; margin: 0 auto; padding: 28px; }
+    header { display: flex; justify-content: space-between; gap: 18px; align-items: flex-end; margin-bottom: 22px; }
+    .brand h1 { margin: 0; font-size: 26px; letter-spacing: -0.5px; }
+    .brand p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .badge {
+      padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--muted); font-size: 12px; background: rgba(13,21,36,.8);
+      text-transform: uppercase; letter-spacing: .7px;
+    }
+    .badge.mock { color: var(--yellow); border-color: #6f5a1c; }
+    .badge.live { color: var(--green); border-color: #1b5b3b; }
+    .badge.hybrid { color: var(--cyan); border-color: #1c5463; }
+    .layout { display: grid; grid-template-columns: 1.25fr .95fr; gap: 18px; align-items: start; }
+    @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
+    .panel {
+      background: linear-gradient(180deg, rgba(17,28,48,.95), rgba(10,17,30,.95));
+      border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+    .panel h2 { margin: 0 0 14px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; }
+    .dims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 700px) { .dims { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(7,13,24,.65); border: 1px solid var(--line);
+      border-radius: 13px; padding: 14px; min-height: 128px;
+    }
+    .card .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 9px; }
+    .card .name { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .9px; }
+    .chip { font-size: 10px; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .chip.success { color: var(--green); border-color: #1b5b3b; }
+    .chip.partial { color: var(--yellow); border-color: #6f5a1c; }
+    .chip.unavailable, .chip.error { color: var(--red); border-color: #67303b; }
+    .metric { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 3px 0; }
+    .metric span:first-child { color: var(--muted); }
+    .metric span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .big { font-size: 22px; font-weight: 700; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+    .signal { text-align: center; padding: 6px 0 14px; }
+    .action { font-size: 54px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+    .action.BUY { color: var(--green); text-shadow: 0 0 35px rgba(67,224,139,.3); }
+    .action.SELL { color: var(--red); text-shadow: 0 0 35px rgba(255,107,129,.3); }
+    .action.HOLD { color: var(--yellow); text-shadow: 0 0 35px rgba(255,209,102,.25); }
+    .action.REJECT { color: var(--purple); text-shadow: 0 0 35px rgba(199,146,234,.25); }
+    .why { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 8px; }
+    .scores { display: grid; gap: 8px; margin-top: 4px; }
+    .score-row { display: grid; grid-template-columns: 95px 1fr 48px; gap: 9px; align-items: center; font-size: 11px; color: var(--muted); }
+    .bar { height: 7px; border-radius: 99px; background: #16233a; overflow: hidden; position: relative; }
+    .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2d7cff, #5ad7ff); }
+    .bar i.neg { background: linear-gradient(90deg, #ff6b81, #ffb36b); }
+    .num { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+    .timeline { display: grid; gap: 0; margin-top: 4px; }
+    .step { display: grid; grid-template-columns: 13px 90px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-bottom: 1px dashed rgba(30,44,69,.75); }
+    .step:last-child { border-bottom: 0; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); margin-top: 5px; }
+    .dot.ok, .dot.BUY, .dot.support { background: var(--green); box-shadow: 0 0 12px rgba(67,224,139,.6); }
+    .dot.SELL, .dot.oppose, .dot.error { background: var(--red); box-shadow: 0 0 12px rgba(255,107,129,.55); }
+    .dot.HOLD, .dot.uncertain, .dot.partial, .dot.fallback { background: var(--yellow); }
+    .step .node { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+    .step .detail { font-size: 12px; color: #c8d5ec; line-height: 1.45; }
+    .step .dur { color: var(--muted); font-size: 10px; margin-left: 6px; }
+    pre {
+      margin: 0; padding: 12px; background: #060b14; border: 1px solid var(--line);
+      border-radius: 11px; color: #a9c7ff; font-size: 11px; overflow: auto;
+      max-height: 300px; line-height: 1.45;
+    }
+    .foot { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; margin-top: 12px; }
+    .empty { padding: 70px 20px; text-align: center; color: var(--muted); line-height: 1.7; }
+    code { color: var(--cyan); }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 6px; background: #0a1322; border: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>NewsAlpha <span style="color:var(--cyan)">/</span> Smart News Trader</h1>
+      <p>Five-dimensional market intelligence → critic → deterministic BUY / SELL / HOLD → HCS-ready audit</p>
+    </div>
+    <div class="badges">
+      <span id="modeBadge" class="badge">WAITING</span>
+      <span id="scenarioBadge" class="badge">—</span>
+      <span id="updatedBadge" class="badge">—</span>
+    </div>
+  </header>
+
+  <div id="empty" class="panel empty">
+    Run <code>python -m demo.run_demo --mode mock --scenario buy</code><br />
+    then serve this directory: <code>python3 -m http.server 8000</code><br />
+    and open <code>http://localhost:8000/dashboard.html</code>
+  </div>
+
+  <div id="content" class="layout" style="display:none">
+    <div class="left" style="display:grid;gap:18px">
+      <section class="panel">
+        <h2>Five dimensions</h2>
+        <div class="dims" id="dims"></div>
+      </section>
+      <section class="panel">
+        <h2>Agent trace</h2>
+        <div class="timeline" id="trace"></div>
+      </section>
+    </div>
+
+    <div class="right" style="display:grid;gap:18px">
+      <section class="panel">
+        <h2>Signal</h2>
+        <div class="signal">
+          <div class="action" id="action">—</div>
+          <div id="signalMeta" class="why"></div>
+        </div>
+        <div id="signalMetrics"></div>
+        <div class="why" id="why"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Score breakdown</h2>
+        <div class="scores" id="scores"></div>
+      </section>
+
+      <section class="panel">
+        <h2>HCS-ready audit</h2>
+        <pre id="audit">—</pre>
+      </section>
+
+      <section class="panel">
+        <h2>Execution</h2>
+        <pre id="execution">—</pre>
+      </section>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>NewsAlpha hackathon demo · five live dimensions · deterministic risk controller</span>
+    <span id="eventBadge">—</span>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (value) => String(value ?? "—").replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const num = (value, digits = 2) => value === null || value === undefined ? "—" : Number(value).toFixed(digits);
+const metric = (label, value, cls = "") => `<div class="metric"><span>${esc(label)}</span><span class="${cls}">${esc(value)}</span></div>`;
+const chip = (status) => `<span class="chip ${esc((status || "").toLowerCase())}">${esc(status || "unknown")}</span>`;
+
+function card(title, status, body) {
+  return `<div class="card"><div class="top"><span class="name">${esc(title)}</span>${chip(status)}</div>${body}</div>`;
+}
+
+function renderDimensions(state) {
+  const e = state.evidence || {};
+  const s = e.statuses || {};
+  const news = e.news || {};
+  const price = e.price;
+  const liq = e.liquidity;
+  const chain = e.onchain;
+  const market = e.global_market;
+
+  const newsBody = `
+    <div class="big" style="font-size:14px;line-height:1.4">${esc(news.title)}</div>
+    ${metric("event", news.event_type)}
+    ${metric("source", news.source)}
+    ${metric("quality", num(e.quality))}
+  `;
+
+  const priceBody = price ? `
+    <div class="big">$${num(price.current_price_usd, 6)}</div>
+    ${metric("24h", `${num(price.change_24h_pct)}%`, Number(price.change_24h_pct) >= 0 ? "pos" : "neg")}
+    ${metric("RSI 14", num(price.rsi_14))}
+    ${metric("EMA20 / 50", `${num(price.ema_20_usd, 5)} / ${num(price.ema_50_usd, 5)}`)}
+    ${metric("ATR 14", num(price.atr_14_usd, 5))}
+  ` : `<div class="why">No price data</div>`;
+
+  const liqBody = liq ? `
+    <div class="big" style="font-size:15px">${esc(liq.venue)}</div>
+    ${metric("type", liq.market_type)}
+    ${metric("spread", `${num(liq.spread_bps)} bps`)}
+    ${metric("slippage", `${num(liq.estimated_slippage_pct)}%`)}
+    ${metric("24h volume", `$${(Number(liq.volume_24h_usd || 0) / 1e6).toFixed(2)}M`)}
+  ` : `<div class="why">No liquidity data</div>`;
+
+  const chainBody = chain ? `
+    <div class="big" style="font-size:15px">${esc(chain.network)}</div>
+    ${metric("sampled transfers", chain.sampled_transfer_count ?? "—")}
+    ${metric("large transfers", chain.large_transfer_count ?? "—")}
+    ${metric("large volume", `${(Number(chain.large_transfer_volume_token || 0) / 1e6).toFixed(2)}M HBAR`)}
+    ${metric("whale netflow", chain.whale_netflow_usd ?? "null")}
+  ` : `<div class="why">No on-chain data</div>`;
+
+  const marketBody = market ? `
+    <div class="big" style="font-size:15px;text-transform:uppercase">${esc(market.regime)}</div>
+    ${metric("BTC 24h", `${num(market.btc_change_24h_pct)}%`)}
+    ${metric("volatility", `${num(market.market_volatility_pct)}%`)}
+    ${metric("BTC dominance", `${num(market.btc_dominance_pct)}%`)}
+    ${metric("BTC corr", `${num(market.target_btc_correlation, 3)} (n=${market.correlation_sample_size ?? "—"})`)}
+  ` : `<div class="why">No global market data</div>`;
+
+  $("dims").innerHTML = [
+    card("01 · News", s.news || "unavailable", newsBody),
+    card("02 · Price action", s.price || "unavailable", priceBody),
+    card("03 · Liquidity", s.liquidity || "unavailable", liqBody),
+    card("04 · On-chain", s.onchain || "unavailable", chainBody),
+    card("05 · Global regime", s.global || "unavailable", marketBody),
+  ].join("");
+}
+
+function renderScores(state) {
+  const s = state.scores;
+  if (!s) { $("scores").innerHTML = `<div class="why">No score</div>`; return; }
+  const rows = [
+    ["News", s.news],
+    ["Price", s.price],
+    ["Regime", s.regime],
+    ["On-chain", s.onchain],
+    ["Portfolio", s.portfolio_fit],
+  ];
+  const totalWidth = Math.max(2, Math.min(100, (Number(s.total) + 1) * 50));
+  const totalClass = Number(s.total) >= 0 ? "" : "neg";
+  $("scores").innerHTML = rows.map(([label, value]) => {
+    const width = Math.max(2, Math.min(100, (Number(value) + 1) * 50));
+    const cls = Number(value) >= 0 ? "" : "neg";
+    return `<div class="score-row"><span>${esc(label)}</span><div class="bar"><i class="${cls}" style="width:${width}%"></i></div><span class="num">${Number(value).toFixed(2)}</span></div>`;
+  }).join("") + `
+    <div class="score-row" style="margin-top:5px"><span><b>Total</b></span><div class="bar"><i class="${totalClass}" style="width:${totalWidth}%"></i></div><span class="num"><b>${Number(s.total).toFixed(2)}</b></span></div>
+    <div class="why">priced-in penalty ${Number(s.priced_in_penalty || 0).toFixed(2)}</div>
+  `;
+}
+
+function renderTrace(state) {
+  const trace = state.trace || [];
+  $("trace").innerHTML = trace.map((step) => `
+    <div class="step">
+      <span class="dot ${esc(step.status)}"></span>
+      <span class="node">${esc(step.node)}</span>
+      <span class="detail">${esc(step.detail)} <span class="dur">${Math.round(step.duration_ms || 0)}ms</span></span>
+    </div>
+  `).join("");
+}
+
+function renderSignal(state) {
+  const d = state.decision || {};
+  const action = d.action || "HOLD";
+  $("action").textContent = action;
+  $("action").className = `action ${action}`;
+  $("signalMeta").innerHTML = `confidence <b>${num(d.confidence)}</b> · data quality <b>${num(d.data_quality)}</b> · regime <b>${esc(d.regime || "—")}</b>`;
+  $("signalMetrics").innerHTML = [
+    metric("size", `$${num(d.size_usd)} / ${num(d.size_asset, 4)} HBAR`),
+    metric("entry", `$${num(d.entry_price_usd, 6)}`),
+    metric("TP / SL", `${num(d.take_profit_pct)}% / ${num(d.stop_loss_pct)}%`),
+    metric("expected edge", `${num(d.expected_edge_bps, 0)} bps`),
+  ].join("");
+  $("why").textContent = d.why || "";
+  if (d.counter_evidence && d.counter_evidence.length) {
+    $("why").textContent += " · counter: " + d.counter_evidence.slice(0, 2).join("; ");
+  }
+}
+
+function render(state) {
+  $("empty").style.display = "none";
+  $("content").style.display = "grid";
+  const mode = (state.mode || "").toLowerCase();
+  $("modeBadge").textContent = state.mode || "—";
+  $("modeBadge").className = `badge ${mode}`;
+  $("scenarioBadge").textContent = state.scenario || "—";
+  $("updatedBadge").textContent = (state.updated_at || "").replace("T", " ").slice(0, 19);
+  $("eventBadge").textContent = state.event ? `event: ${state.event.title}` : "—";
+  renderDimensions(state);
+  renderTrace(state);
+  renderScores(state);
+  renderSignal(state);
+  $("audit").textContent = JSON.stringify(state.audit || {}, null, 2);
+  $("execution").textContent = state.execution ? JSON.stringify(state.execution, null, 2) : "execution not requested";
+}
+
+async function refresh() {
+  try {
+    const response = await fetch(`state.json?ts=${Date.now()}`, { cache: "no-store" });
+    if (!response.ok) return;
+    const state = await response.json();
+    render(state);
+  } catch (_) {}
+}
+
+refresh();
+setInterval(refresh, 1000);
+</script>
+</body>
+</html>
