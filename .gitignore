@@ -12,3 +12,11 @@ demo/audit_log.jsonl
 
 demo/heartbeat.log
 demo/heartbeat_state.json
+
+# local recordings / build artifacts
+.DS_Store
+docs/newsalpha-demo-3min-backup.mp4
+docs/newsalpha-demo-slax.mp4
+docs/newsalpha-slides-demo.mp4
+part1*.mp4
+part1_*.png
