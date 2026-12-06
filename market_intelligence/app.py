@@ -17,6 +17,7 @@ from .liquidity.binance import BinanceLiquidityProvider
 from .liquidity.provider import LiquidityProvider, StubLiquidityProvider
 from .liquidity.saucerswap import SaucerSwapLiquidityProvider
 from .liquidity.service import LiquidityService
+from .liquidity.uniswap_v3 import UniswapV3LiquidityProvider
 from .news.provider import EqnNewsProvider, NewsProvider
 from .news.service import NewsService
 from .onchain.hedera import HederaMirrorOnchainProvider
@@ -119,6 +120,8 @@ class MarketIntelligence:
             return BinanceLiquidityProvider(self.settings, self.http)
         if name in {"saucerswap", "saucerswap_v2"}:
             return SaucerSwapLiquidityProvider(self.settings, self.http)
+        if name in {"uniswap", "uniswap_v3"}:
+            return UniswapV3LiquidityProvider(self.settings, self.http)
         raise ValueError(
             f"liquidity provider {name!r} is not implemented yet"
         )

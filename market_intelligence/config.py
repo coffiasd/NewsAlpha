@@ -84,6 +84,14 @@ class Settings:
     binance_base_url: str = "https://data-api.binance.vision"
     okx_base_url: str = "https://www.okx.com"
 
+    # Optional Uniswap v3 venue (Ethereum mainnet, read-only + QuoterV2)
+    uniswap_rpc_url: str = "https://ethereum-rpc.publicnode.com"
+    uniswap_pool_address: str = "0x99ac8cA7087fA4A2A1FB6357269965A2014ABc35"
+    uniswap_quoter_address: str = "0x61fFE014bA17989E743c5F6cB21bF9697530B21e"
+    uniswap_fee: int = 3000
+    uniswap_wbtc_address: str = "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+    uniswap_usdc_address: str = "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+
     @classmethod
     def from_env(cls) -> "Settings":
         try:
@@ -136,6 +144,26 @@ class Settings:
             coingecko_api_key=_env_optional("COINGECKO_API_KEY"),
             binance_base_url=_env_str("BINANCE_BASE_URL", "https://data-api.binance.vision").rstrip("/"),
             okx_base_url=_env_str("OKX_BASE_URL", "https://www.okx.com").rstrip("/"),
+            uniswap_rpc_url=_env_str(
+                "UNISWAP_RPC_URL", "https://ethereum-rpc.publicnode.com"
+            ).rstrip("/"),
+            uniswap_pool_address=_env_str(
+                "UNISWAP_POOL_ADDRESS",
+                "0x99ac8cA7087fA4A2A1FB6357269965A2014ABc35",
+            ),
+            uniswap_quoter_address=_env_str(
+                "UNISWAP_QUOTER_ADDRESS",
+                "0x61fFE014bA17989E743c5F6cB21bF9697530B21e",
+            ),
+            uniswap_fee=_env_int("UNISWAP_FEE", 3000),
+            uniswap_wbtc_address=_env_str(
+                "UNISWAP_WBTC_ADDRESS",
+                "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+            ),
+            uniswap_usdc_address=_env_str(
+                "UNISWAP_USDC_ADDRESS",
+                "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            ),
         )
 
 
