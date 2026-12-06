@@ -1,0 +1,22 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1470
+PlayResY: 900
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Helvetica Neue,26,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,2,0,2,40,40,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:06.00,Default,,0,0,0,,NewsAlpha: an autonomous, news-driven trading agent on Hedera.
+Dialogue: 0,0:00:06.00,0:00:14.00,Default,,0,0,0,,EQN news + a 5-minute heartbeat drive one continuous loop.
+Dialogue: 0,0:00:14.00,0:00:22.00,Default,,0,0,0,,The smart part is the intelligence layer: 5 dimensions, 6 tools.
+Dialogue: 0,0:00:22.00,0:00:30.00,Default,,0,0,0,,News: what happened?  Price: is the market confirming?
+Dialogue: 0,0:00:30.00,0:00:38.00,Default,,0,0,0,,Liquidity: can we execute cleanly?  On-chain: who is moving size?
+Dialogue: 0,0:00:38.00,0:00:46.00,Default,,0,0,0,,Global: is the backdrop supportive?
+Dialogue: 0,0:00:46.00,0:00:55.00,Default,,0,0,0,,Planner picks dimensions by event type.  Weights: 20 / 30 / 20 / 15 / 15.
+Dialogue: 0,0:00:55.00,0:01:04.00,Default,,0,0,0,,Weighted data quality gates every trade: low quality or confidence → HOLD, no HCS.
+Dialogue: 0,0:01:04.00,0:01:12.00,Default,,0,0,0,,Only BUY / SELL reaches the vault and SaucerSwap.

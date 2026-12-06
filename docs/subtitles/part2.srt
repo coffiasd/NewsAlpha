@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:05,000
+Local repo run: python -m demo.video_demo
+
+2
+00:00:05,000 --> 00:00:12,000
+BTC market + five intelligence dimensions
+
+3
+00:00:12,000 --> 00:00:20,000
+Signal: BTC SELL — score -0.28, confidence 0.68, quality 0.91
+
+4
+00:00:20,000 --> 00:00:28,000
+Demo profile relaxes the priced-in gate to exercise execution
+
+5
+00:00:28,000 --> 00:00:36,000
+Signal maps to a 10 WHBAR sell
+
+6
+00:00:36,000 --> 00:00:46,000
+NewsAlphaVault checks roles and limits, then calls SaucerSwap V2
+
+7
+00:00:46,000 --> 00:00:56,000
+HCS writes one audit message: decision + execution + mapping
+
+8
+00:00:56,000 --> 00:01:10,000
+Done — one real trade, one HCS message. Full audit on HashScan.

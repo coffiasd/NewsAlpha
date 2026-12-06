@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:06,000
+HCS topic 0.0.11724376 stores the audit trail
+
+2
+00:00:06,000 --> 00:00:12,000
+Sequence 7: decision + execution + BTC→WHBAR mapping
+
+3
+00:00:12,000 --> 00:00:15,000
+Replayable from Mirror Node / HashScan

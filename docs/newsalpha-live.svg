@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5E7594"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#0B1220"/>
+  <text x="96" y="110" font-family="Helvetica Neue, Arial" font-size="13" font-weight="600" letter-spacing="3" fill="#34D399">LIVE EVIDENCE · HEDERA TESTNET</text>
+  <text x="96" y="180" font-family="Helvetica Neue, Arial" font-size="46" font-weight="700" fill="#E8EEF9">One real trade, end to end</text>
+  <text x="96" y="220" font-family="Helvetica Neue, Arial" font-size="17" fill="#9DB0CC">BTC analysis → WHBAR execution → SaucerSwap V2 → one HCS message.</text>
+
+  <g font-family="Helvetica Neue, Arial">
+    <rect x="96" y="300" width="330" height="150" rx="18" fill="#22D3EE" fill-opacity="0.07" stroke="#22D3EE" stroke-opacity="0.45"/>
+    <text x="124" y="344" font-size="13" font-weight="600" letter-spacing="2" fill="#22D3EE">01 · SIGNAL</text>
+    <text x="124" y="386" font-size="26" font-weight="700" fill="#E8EEF9">BTC SELL</text>
+    <text x="124" y="418" font-size="14" fill="#9DB0CC">score -0.32 · confidence 0.70</text>
+
+    <rect x="472" y="300" width="330" height="150" rx="18" fill="#FBBF24" fill-opacity="0.07" stroke="#FBBF24" stroke-opacity="0.45"/>
+    <text x="500" y="344" font-size="13" font-weight="600" letter-spacing="2" fill="#FBBF24">02 · MAPPING</text>
+    <text x="500" y="386" font-size="26" font-weight="700" fill="#E8EEF9">WHBAR proxy</text>
+    <text x="500" y="418" font-size="14" fill="#9DB0CC">testnet-tradable pair</text>
+
+    <rect x="848" y="300" width="330" height="150" rx="18" fill="#34D399" fill-opacity="0.07" stroke="#34D399" stroke-opacity="0.45"/>
+    <text x="876" y="344" font-size="13" font-weight="600" letter-spacing="2" fill="#34D399">03 · EXECUTION</text>
+    <text x="876" y="386" font-size="26" font-weight="700" fill="#E8EEF9">10 WHBAR sold</text>
+    <text x="876" y="418" font-size="14" fill="#9DB0CC">23.17 USDC received</text>
+
+    <rect x="1224" y="300" width="330" height="150" rx="18" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="1252" y="344" font-size="13" font-weight="600" letter-spacing="2" fill="#38BDF8">04 · AUDIT</text>
+    <text x="1252" y="386" font-size="26" font-weight="700" fill="#E8EEF9">HCS sequence 1</text>
+    <text x="1252" y="418" font-size="14" fill="#9DB0CC">1 message · 796 bytes</text>
+
+    <line x1="426" y1="375" x2="472" y2="375" stroke="#5E7594" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <line x1="802" y1="375" x2="848" y2="375" stroke="#5E7594" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <line x1="1178" y1="375" x2="1224" y2="375" stroke="#5E7594" stroke-width="2.5" marker-end="url(#arrow)"/>
+  </g>
+
+  <rect x="96" y="520" width="1728" height="360" rx="22" fill="#141F33" stroke="#26344D"/>
+  <text x="128" y="570" font-family="Helvetica Neue, Arial" font-size="13" font-weight="600" letter-spacing="2" fill="#9DB0CC">ON-CHAIN REFERENCES</text>
+
+  <g font-family="Menlo, Consolas, monospace" font-size="17">
+    <text x="128" y="622" fill="#9DB0CC">vault</text>
+    <text x="360" y="622" fill="#E8EEF9">0.0.11724244</text>
+    <text x="128" y="672" fill="#9DB0CC">HCS topic</text>
+    <text x="360" y="672" fill="#E8EEF9">0.0.11724376</text>
+    <text x="128" y="722" fill="#9DB0CC">swap tx</text>
+    <text x="360" y="722" fill="#E8EEF9">0x0150a23d705a00cc8aa7dc2d62ef4c76484a860b</text>
+    <text x="128" y="790" fill="#34D399">status</text>
+    <text x="360" y="790" fill="#34D399">filled · verified on HashScan</text>
+  </g>
+
+  <text x="96" y="980" font-family="Helvetica Neue, Arial" font-size="15" fill="#9DB0CC">NewsAlpha · autonomous news-driven trading with on-chain guardrails</text>
+  <text x="1824" y="980" text-anchor="end" font-family="Helvetica Neue, Arial" font-size="13" fill="#5E7594">hashscan.io/testnet</text>
+</svg>

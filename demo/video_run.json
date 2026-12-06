@@ -1,0 +1,11 @@
+{
+  "action": "SELL",
+  "asset": "WHBAR",
+  "amount": 10.0,
+  "trade_usd": 0.5246,
+  "tx_id": "0x1b798c05c02b51c423895c8b3244a4f9667e4696b4f0747fb0e3b517875b0443",
+  "hcs_sequence": 7,
+  "hcs_topic": "0.0.11724376",
+  "decision_id": "dec_1717d6878980",
+  "updated_at": "2026-12-06T01:12:06.186977+00:00"
+}

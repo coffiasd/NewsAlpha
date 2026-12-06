@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NewsAlpha Demo Stage</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0e1626;
+    --line: #223149;
+    --text: #e8eefc;
+    --muted: #8da0c2;
+    --cyan: #22d3ee;
+    --violet: #a78bfa;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --sky: #38bdf8;
+    --red: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg); }
+  body {
+    font-family: "Helvetica Neue", Inter, Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 520px at 8% -10%, rgba(34,211,238,.10), transparent 60%),
+      radial-gradient(800px 500px at 108% 8%, rgba(167,139,250,.10), transparent 60%),
+      var(--bg);
+  }
+  .scene {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    padding: 4.5vh 5vw 13vh;
+    opacity: 0; transform: translateY(10px);
+    transition: none;
+    pointer-events: none;
+  }
+  .scene.active { opacity: 1; transform: none; pointer-events: auto; }
+  .kicker { font-size: 1.3vh; letter-spacing: .32em; text-transform: uppercase; color: var(--cyan); font-weight: 700; }
+  h1 { font-size: 8.2vh; line-height: .98; margin: 1.6vh 0 0; letter-spacing: -.03em; }
+  h2 { font-size: 4.6vh; line-height: 1.05; margin: 1.2vh 0 0; letter-spacing: -.02em; }
+  .sub { font-size: 2.2vh; color: var(--muted); margin-top: 1.8vh; max-width: 70vw; line-height: 1.45; }
+  .brand { position: absolute; top: 4vh; right: 5vw; font-size: 1.7vh; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+  .brand b { color: var(--text); }
+  .chips { display: flex; gap: 1vw; flex-wrap: wrap; margin-top: 3.4vh; }
+  .chip { border: 1px solid var(--line); background: rgba(14,22,38,.8); color: var(--muted);
+          padding: 1vh 1.4vw; border-radius: 999px; font-size: 1.55vh; font-weight: 600; }
+  .chip b { color: var(--text); }
+  .center { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .imgwrap { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; margin-top: 2vh; }
+  .imgwrap img { max-width: 100%; max-height: 100%; border-radius: 1.2vh; border: 1px solid var(--line); }
+  .caption { display: flex; justify-content: space-between; align-items: center; gap: 2vw;
+             font-size: 1.7vh; color: var(--muted); margin-top: 1.6vh; }
+  .caption b { color: var(--text); }
+  .terminal { display: grid; grid-template-columns: 1.55fr .9fr; gap: 2vw; flex: 1; min-height: 0; align-items: center; }
+  .term {
+    background: #0a111d; border: 1px solid var(--line); border-radius: 1.4vh;
+    padding: 2.2vh 2vw; font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 1.55vh; line-height: 1.75; color: #c9d6ea; box-shadow: 0 2vh 5vh rgba(0,0,0,.35);
+    height: 100%; overflow: hidden;
+  }
+  .term .bar { display: flex; gap: .5vw; margin-bottom: 1.4vh; }
+  .dot { width: .9vh; height: .9vh; border-radius: 50%; background: #334155; }
+  .dot.r { background: #fb7185; } .dot.y { background: #fbbf24; } .dot.g { background: #34d399; }
+  .term .cmd { color: var(--green); }
+  .term .dim { color: #6f85a8; }
+  .term .ok { color: var(--green); }
+  .term .part { color: var(--amber); }
+  .term .sell { color: var(--red); font-weight: 700; }
+  .term .num { color: var(--cyan); }
+  .stats { display: flex; flex-direction: column; gap: 1.6vh; }
+  .stat { background: rgba(14,22,38,.85); border: 1px solid var(--line); border-radius: 1.2vh; padding: 1.8vh 1.6vw; }
+  .stat .k { font-size: 1.2vh; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+  .stat .v { font-size: 3.2vh; font-weight: 700; margin-top: .6vh; }
+  .stat .s { font-size: 1.35vh; color: var(--muted); margin-top: .4vh; }
+  .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2vw; flex: 1; min-height: 0; align-items: center; }
+  .code { background: #0a111d; border: 1px solid var(--line); border-radius: 1.2vh; padding: 2vh 1.8vw;
+          font-family: "SF Mono", Menlo, monospace; font-size: 1.45vh; line-height: 1.7; color: #c9d6ea; }
+  .code .kw { color: var(--violet); } .code .fn { color: var(--cyan); } .code .str { color: var(--green); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2vw; }
+  .card { background: rgba(14,22,38,.9); border: 1px solid var(--line); border-radius: 1.2vh; padding: 1.8vh 1.4vw; }
+  .card .k { font-size: 1.15vh; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+  .card .v { font-size: 1.9vh; font-weight: 700; margin-top: .8vh; line-height: 1.3; }
+  .browser { background: #f6f7fb; border-radius: 1.2vh; overflow: hidden; border: 1px solid #2a3a55; max-height: 62vh;
+             box-shadow: 0 2vh 6vh rgba(0,0,0,.45); max-height: 70vh; }
+  .browser .bar { height: 3.2vh; background: #e6e9f2; display: flex; align-items: center; gap: .6vw; padding: 0 1vw; }
+  .browser .url { flex: 1; background: #fff; border-radius: 999px; font-size: 1.25vh; color: #4b5b74;
+                  padding: .5vh 1vw; font-family: Menlo, monospace; }
+  .browser img { display: block; width: 100%; max-height: 56vh; object-fit: cover; object-position: top; }
+  .auditline { display: flex; gap: 2vw; align-items: center; margin-top: 1.6vh; font-size: 1.6vh; color: var(--muted); }
+  .auditline b { color: var(--text); }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4vw; margin-top: 4vh; }
+  .metric { background: rgba(14,22,38,.9); border: 1px solid var(--line); border-radius: 1.2vh; padding: 2.2vh 1.4vw; }
+  .metric .v { font-size: 4.2vh; font-weight: 800; }
+  .metric .k { font-size: 1.25vh; color: var(--muted); text-transform: uppercase; letter-spacing: .14em; margin-top: .6vh; }
+  .close { font-size: 3.1vh; line-height: 1.35; margin-top: 4vh; max-width: 82vw; }
+  .close span { color: var(--cyan); }
+  .repo { margin-top: 3vh; font-family: Menlo, monospace; font-size: 1.7vh; color: var(--muted); }
+  .progress { display: none; }
+  .progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width .45s ease; }
+</style>
+</head>
+<body>
+
+<section class="scene active" id="s1">
+  <div class="brand"><b>NewsAlpha</b> · demo</div>
+  <div class="center">
+    <div class="kicker">Autonomous · News-driven · On-chain</div>
+    <h1>NewsAlpha</h1>
+    <div class="sub">It reads the news, checks five market dimensions, decides, executes on Hedera — and proves every trade on-chain.</div>
+    <div class="chips">
+      <div class="chip"><b>EQN</b> real-time news</div>
+      <div class="chip"><b>5</b> market dimensions</div>
+      <div class="chip"><b>SaucerSwap</b> V2 execution</div>
+      <div class="chip"><b>HCS</b> audit trail</div>
+    </div>
+  </div>
+  <div class="progress"><i></i></div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="kicker">One loop</div>
+  <h2>From a headline to a verified trade</h2>
+  <div class="imgwrap"><img src="newsalpha-flow.png" alt="NewsAlpha flow" /></div>
+  <div class="caption"><span><b>Input → Intelligence → Decision → Execution → Audit</b></span><span>one HCS message per trade</span></div>
+  <div class="progress"><i></i></div>
+</section>
+
+<section class="scene" id="s3">
+  <div class="kicker">Live testnet run</div>
+  <h2>BTC analysis, WHBAR execution</h2>
+  <div class="terminal">
+    <div class="term">
+      <div class="bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></div>
+      <div><span class="cmd">$ python -m demo.heartbeat --once</span></div>
+      <div class="dim">heartbeat · BTC · 5 dimensions</div>
+      <div>news <span class="ok">success</span> · price <span class="ok">success</span> · liquidity <span class="ok">success</span></div>
+      <div>on-chain <span class="part">partial</span> · global <span class="ok">success</span></div>
+      <div>&nbsp;</div>
+      <div>signal <span class="sell">BTC SELL</span>  score <span class="num">-0.3229</span>  conf <span class="num">0.6973</span>  quality <span class="num">0.925</span></div>
+      <div>trade  WHBAR <span class="sell">SELL</span> <span class="num">10</span>  →  <span class="num">23.17 USDC</span></div>
+      <div>vault  <span class="dim">0x0150a2...8b59</span></div>
+      <div>hcs    seq <span class="num">1</span>  ·  topic <span class="num">0.0.11724376</span></div>
+      <div>&nbsp;</div>
+      <div class="dim">status: filled · verified on HashScan<span style="color:var(--cyan)">▌</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">Signal</div><div class="v" style="color:var(--red)">BTC SELL</div><div class="s">score -0.32 · confidence 0.70</div></div>
+      <div class="stat"><div class="k">Execution</div><div class="v">10 WHBAR</div><div class="s">23.17 USDC received</div></div>
+      <div class="stat"><div class="k">Audit</div><div class="v" style="color:var(--sky)">HCS #1</div><div class="s">decision + execution + mapping</div></div>
+    </div>
+  </div>
+  <div class="caption"><span><b>BTC</b> is the analysis asset · <b>WHBAR</b> is the liquid testnet pair</span><span>real SaucerSwap V2 swap</span></div>
+  <div class="progress"><i></i></div>
+</section>
+
+<section class="scene" id="s4">
+  <div class="kicker">Why five dimensions</div>
+  <h2>News alone is not a trade</h2>
+  <div class="imgwrap"><img src="newsalpha-intelligence.png" alt="Intelligence layer" /></div>
+  <div class="caption"><span><b>Weighted data_quality</b> gates every trade</span><span>low quality / confidence → HOLD, no HCS</span></div>
+  <div class="progress"><i></i></div>
+</section>
+
+<section class="scene" id="s5">
+  <div class="kicker">Guardrails</div>
+  <h2>Execution is deliberately boring</h2>
+  <div class="split">
+    <div class="code">
+<span class="kw">function</span> <span class="fn">sell</span>(address asset, uint256 amountIn, uint256 minAmountOut, uint256 deadline, bytes32 decisionId)<br>
+&nbsp;&nbsp;<span class="kw">external</span> onlyBot whenNotPaused nonReentrant <span class="kw">returns</span> (uint256) {<br>
+&nbsp;&nbsp;<span class="dim">// per-trade + daily limits are checked in _swap()</span><br>
+&nbsp;&nbsp;<span class="kw">if</span> (amountIn &gt; limit.perTrade) <span class="kw">revert</span> PerTradeLimitExceeded();<br>
+&nbsp;&nbsp;<span class="kw">if</span> (limit.spent + amountIn &gt; limit.daily) <span class="kw">revert</span> DailyLimitExceeded();<br>
+&nbsp;&nbsp;<span class="kw">return</span> router.exactInput(params, address(this), deadline);<br>
+}
+    </div>
+    <div class="cards">
+      <div class="card"><div class="k">Bot key</div><div class="v">buy / sell only</div></div>
+      <div class="card"><div class="k">Admin</div><div class="v">funds · limits · pause</div></div>
+      <div class="card"><div class="k">On-chain</div><div class="v">per-trade + daily caps</div></div>
+      <div class="card"><div class="k">Custody</div><div class="v">vault, not the agent</div></div>
+    </div>
+  </div>
+  <div class="caption"><span><b>NewsAlphaVault</b> enforces roles and limits before SaucerSwap</span><span>the agent cannot withdraw</span></div>
+  <div class="progress"><i></i></div>
+</section>
+
+<section class="scene" id="s6">
+  <div class="kicker">Audit trail</div>
+  <h2>One trade, one HCS message</h2>
+  <div class="browser" style="margin-top:2vh">
+    <div class="bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><div class="url">hashscan.io/testnet/topic/0.0.11724376</div></div>
+    <img src="newsalpha-hashscan-crop.png" alt="HashScan HCS message" />
+  </div>
+  <div class="auditline"><span><b>decision</b> + <b>execution</b> + <b>BTC → WHBAR mapping</b></span><span>replayable from Mirror Node / HashScan · HOLD writes nothing</span></div>
+  <div class="progress"><i></i></div>
+</section>
+
+<section class="scene" id="s7">
+  <div class="kicker">Verified</div>
+  <h2>Built, tested, and already on-chain</h2>
+  <div class="metrics">
+    <div class="metric"><div class="v">96</div><div class="k">Python tests</div></div>
+    <div class="metric"><div class="v">20</div><div class="k">Foundry tests</div></div>
+    <div class="metric"><div class="v">3</div><div class="k">SaucerSwap fork tests</div></div>
+    <div class="metric"><div class="v" style="color:var(--green)">1</div><div class="k">live testnet trade</div></div>
+  </div>
+  <div class="close">NewsAlpha doesn’t just read the news. It decides whether the market has mispriced it, executes inside hard limits, and <span>proves every trade on-chain.</span></div>
+  <div class="repo">github.com/coffiasd/NewsAlpha · Hedera testnet · HCS 0.0.11724376</div>
+  <div class="progress"><i></i></div>
+</section>
+
+<script>
+  const scenes = [...document.querySelectorAll('.scene')];
+  let current = 0;
+  window.showScene = (i) => {
+    if (i < 0 || i >= scenes.length) return 'bad';
+    scenes[current].classList.remove('active');
+    current = i;
+    scenes[current].classList.add('active');
+    const pct = ((i + 1) / scenes.length) * 100;
+    document.querySelectorAll('.progress > i').forEach(el => { el.style.width = pct + '%'; });
+    return current;
+  };
+  window.nextScene = () => window.showScene(Math.min(current + 1, scenes.length - 1));
+  window.stageReady = true;
+</script>
+</body>
+</html>

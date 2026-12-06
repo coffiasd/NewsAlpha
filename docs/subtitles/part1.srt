@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:06,000
+NewsAlpha: an autonomous, news-driven trading agent on Hedera.
+
+2
+00:00:06,000 --> 00:00:14,000
+EQN news + a 5-minute heartbeat drive one continuous loop.
+
+3
+00:00:14,000 --> 00:00:22,000
+The smart part is the intelligence layer: 5 dimensions, 6 tools.
+
+4
+00:00:22,000 --> 00:00:30,000
+News: what happened? Price: is the market confirming?
+
+5
+00:00:30,000 --> 00:00:38,000
+Liquidity: can we execute cleanly? On-chain: who is moving size?
+
+6
+00:00:38,000 --> 00:00:46,000
+Global: is the backdrop supportive?
+
+7
+00:00:46,000 --> 00:00:55,000
+Planner picks dimensions by event type. Weights: 20 / 30 / 20 / 15 / 15.
+
+8
+00:00:55,000 --> 00:01:04,000
+Weighted data quality gates every trade: low quality or confidence → HOLD, no HCS.
+
+9
+00:01:04,000 --> 00:01:12,000
+Only BUY / SELL reaches the vault and SaucerSwap.

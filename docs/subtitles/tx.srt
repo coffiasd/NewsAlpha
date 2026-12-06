@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,000
+Hedera testnet transaction: SUCCESS
+
+2
+00:00:07,000 --> 00:00:14,000
+Child transfers: WHBAR out, USDC in
+
+3
+00:00:14,000 --> 00:00:20,000
+Vault 0.0.11724244 · bot sender 0.0.11710321
+
+4
+00:00:20,000 --> 00:00:25,000
+Real balances, real transaction hash
