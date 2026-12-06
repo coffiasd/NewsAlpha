@@ -11,6 +11,6 @@ Style: Default,Helvetica Neue,26,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:06.00,Default,,0,0,0,,HCS topic 0.0.11724376 stores the audit trail
-Dialogue: 0,0:00:06.00,0:00:12.00,Default,,0,0,0,,Sequence 7: decision + execution + BTC→WHBAR mapping
-Dialogue: 0,0:00:12.00,0:00:15.00,Default,,0,0,0,,Replayable from Mirror Node / HashScan
+Dialogue: 0,0:00:00.30,0:00:03.55,Default,,0,0,0,,The HCS topic is the audit trail
+Dialogue: 0,0:00:03.57,0:00:07.24,Default,,0,0,0,,Sequence 7 records decision + execution
+Dialogue: 0,0:00:07.26,0:00:10.00,Default,,0,0,0,,Replayable on HashScan

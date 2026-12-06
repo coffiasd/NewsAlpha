@@ -11,12 +11,14 @@ Style: Default,Helvetica Neue,26,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:06.00,Default,,0,0,0,,NewsAlpha: an autonomous, news-driven trading agent on Hedera.
-Dialogue: 0,0:00:06.00,0:00:14.00,Default,,0,0,0,,EQN news + a 5-minute heartbeat drive one continuous loop.
-Dialogue: 0,0:00:14.00,0:00:22.00,Default,,0,0,0,,The smart part is the intelligence layer: 5 dimensions, 6 tools.
-Dialogue: 0,0:00:22.00,0:00:30.00,Default,,0,0,0,,News: what happened?  Price: is the market confirming?
-Dialogue: 0,0:00:30.00,0:00:38.00,Default,,0,0,0,,Liquidity: can we execute cleanly?  On-chain: who is moving size?
-Dialogue: 0,0:00:38.00,0:00:46.00,Default,,0,0,0,,Global: is the backdrop supportive?
-Dialogue: 0,0:00:46.00,0:00:55.00,Default,,0,0,0,,Planner picks dimensions by event type.  Weights: 20 / 30 / 20 / 15 / 15.
-Dialogue: 0,0:00:55.00,0:01:04.00,Default,,0,0,0,,Weighted data quality gates every trade: low quality or confidence → HOLD, no HCS.
-Dialogue: 0,0:01:04.00,0:01:12.00,Default,,0,0,0,,Only BUY / SELL reaches the vault and SaucerSwap.
+Dialogue: 0,0:00:00.30,0:00:05.32,Default,,0,0,0,,NewsAlpha: an autonomous, news-driven trading agent on Hedera.
+Dialogue: 0,0:00:05.34,0:00:10.49,Default,,0,0,0,,EQN news + a 5-minute heartbeat drive one continuous loop.
+Dialogue: 0,0:00:10.51,0:00:15.77,Default,,0,0,0,,The intelligence layer: 5 dimensions, 6 tools.
+Dialogue: 0,0:00:15.79,0:00:18.07,Default,,0,0,0,,News: what happened?
+Dialogue: 0,0:00:18.09,0:00:20.97,Default,,0,0,0,,Price: is the market confirming?
+Dialogue: 0,0:00:20.99,0:00:24.11,Default,,0,0,0,,Liquidity: can we execute cleanly?
+Dialogue: 0,0:00:24.13,0:00:27.17,Default,,0,0,0,,On-chain: who is moving size?
+Dialogue: 0,0:00:27.19,0:00:30.04,Default,,0,0,0,,Global: is the backdrop supportive?
+Dialogue: 0,0:00:30.06,0:00:37.54,Default,,0,0,0,,Planner picks dimensions by event type. Weights: 20 / 30 / 20 / 15 / 15.
+Dialogue: 0,0:00:37.56,0:00:45.22,Default,,0,0,0,,Weighted data quality gates every trade → low quality = HOLD, no HCS.
+Dialogue: 0,0:00:45.24,0:00:49.08,Default,,0,0,0,,Only BUY / SELL reaches the vault and SaucerSwap.
