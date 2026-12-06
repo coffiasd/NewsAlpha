@@ -8,6 +8,13 @@ verifiable audit message to Hedera Consensus Service (HCS) after each trade.
 
 ![NewsAlpha flow](docs/newsalpha-flow.png)
 
+## Demo
+
+[`docs/newsalpha-demo.mp4`](docs/newsalpha-demo.mp4) — 2:02 narrated walkthrough:
+GitHub flow and the five-dimension layer → live testnet run → HashScan
+transaction → HCS audit. Chapter timings and rebuild steps are in
+[`docs/DEMO.md`](docs/DEMO.md).
+
 ## What happens in one tick
 
 ```text
