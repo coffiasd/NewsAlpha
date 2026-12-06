@@ -82,5 +82,6 @@ the Binance order-book adapter, so downstream scoring is unchanged.
 ## Status
 
 - Integration is additive and tested (`pytest tests/test_liquidity_uniswap_v3.py`).
-- Uniswap Developer Feedback Form: **submitted by the team** (link the form
-  receipt in the ETHGlobal submission).
+- Uniswap Developer Feedback Form: submit at
+  <https://developers.uniswap.org/hackathon-feedback> and point it at this
+  file (`https://github.com/coffiasd/NewsAlpha/blob/main/FEEDBACK.md`).
