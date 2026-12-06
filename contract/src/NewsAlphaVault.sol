@@ -427,6 +427,8 @@ contract NewsAlphaVault {
         return limit.daily > limit.spent ? limit.daily - limit.spent : 0;
     }
 
+    // ---------------------------------------------------------------------
+    // Receive HBAR
     function tokenBalance(address token) external view returns (uint256) {
         return IERC20(token).balanceOf(address(this));
     }
