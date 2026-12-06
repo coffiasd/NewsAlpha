@@ -96,7 +96,7 @@
 
   window.startPart1 = () => {
     const T = {
-      miMove: 1.0, miOn: 5.4, intel: 11.4,
+      miMove: 1.0, miOn: 5.45, intel: 10.70,
       news: 15.89, price: 18.19, liquidity: 21.09,
       onchain: 24.23, global: 27.29, weights: 30.16,
       quality: 37.66, final: 45.34
@@ -116,7 +116,7 @@
     timers.push(setTimeout(() => { clearRows(); on('r5'); move(735, 626); }, T.global * 1000));
     timers.push(setTimeout(() => { clearRows(); on('weights'); move(1260, 470); }, T.weights * 1000));
     timers.push(setTimeout(() => { off('weights'); on('quality'); move(735, 750); }, T.quality * 1000));
-    timers.push(setTimeout(() => { off('quality'); on('r5'); move(1100, 760); }, T.final * 1000));
+    timers.push(setTimeout(() => { clearRows(); off('quality'); move(1380, 790); }, T.final * 1000));
   };
 
   window.stopPart1 = () => {
