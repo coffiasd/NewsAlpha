@@ -1,0 +1,103 @@
+1
+00:00:00,300 --> 00:00:05,320
+NewsAlpha: an autonomous, news-driven trading agent on Hedera.
+
+2
+00:00:05,340 --> 00:00:10,490
+EQN news + a 5-minute heartbeat drive one continuous loop.
+
+3
+00:00:10,510 --> 00:00:15,770
+The intelligence layer: 5 dimensions, 6 tools.
+
+4
+00:00:15,790 --> 00:00:18,070
+News: what happened?
+
+5
+00:00:18,090 --> 00:00:20,970
+Price: is the market confirming?
+
+6
+00:00:20,990 --> 00:00:24,110
+Liquidity: can we execute cleanly?
+
+7
+00:00:24,130 --> 00:00:27,170
+On-chain: who is moving size?
+
+8
+00:00:27,190 --> 00:00:30,040
+Global: is the backdrop supportive?
+
+9
+00:00:30,060 --> 00:00:37,540
+Planner picks dimensions by event type. Weights: 20 / 30 / 20 / 15 / 15.
+
+10
+00:00:37,560 --> 00:00:45,220
+Weighted data quality gates every trade → low quality = HOLD, no HCS.
+
+11
+00:00:45,240 --> 00:00:49,080
+Only BUY / SELL reaches the vault and SaucerSwap.
+
+12
+00:00:49,430 --> 00:00:52,700
+Local run: python -m demo.video_demo
+
+13
+00:00:52,720 --> 00:00:57,740
+BTC market data + five intelligence dimensions
+
+14
+00:00:57,760 --> 00:01:03,200
+Signal: BTC SELL — score -0.28
+
+15
+00:01:03,220 --> 00:01:08,900
+Demo profile relaxes the priced-in gate to exercise execution
+
+16
+00:01:08,920 --> 00:01:13,050
+Signal maps to a 10 WHBAR sell
+
+17
+00:01:13,070 --> 00:01:18,510
+NewsAlphaVault checks roles and limits → SaucerSwap V2
+
+18
+00:01:18,530 --> 00:01:24,990
+HCS writes one audit message: decision + execution + mapping
+
+19
+00:01:25,010 --> 00:01:31,410
+Done — one real trade, one HCS message. Audit on HashScan.
+
+20
+00:01:32,160 --> 00:01:36,380
+Transaction is live on Hedera testnet — and it succeeded
+
+21
+00:01:36,400 --> 00:01:42,520
+Child transfers: WHBAR out, USDC in
+
+22
+00:01:42,540 --> 00:01:47,590
+Vault account: 0.0.11724244
+
+23
+00:01:47,610 --> 00:01:51,450
+Real balances, real transaction hash
+
+24
+00:01:52,200 --> 00:01:55,450
+The HCS topic is the audit trail
+
+25
+00:01:55,470 --> 00:01:59,140
+Sequence 7 records decision + execution
+
+26
+00:01:59,160 --> 00:02:01,900
+Replayable on HashScan
