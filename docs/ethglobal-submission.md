@@ -112,6 +112,8 @@ Code:
 Run:
 python -m market_intelligence.liquidity.uniswap_v3
 DEMO_EXECUTE=false LIQUIDITY_PROVIDER=uniswap_v3 python -m demo.heartbeat --once
+
+Uniswap Developer Feedback Form: submitted 2026-12-06 with FEEDBACK.md linked.
 ```
 
 ## Tracks to select
