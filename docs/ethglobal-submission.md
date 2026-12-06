@@ -92,10 +92,33 @@ NewsAlpha uses Hedera end-to-end:
 Live evidence: vault 0.0.11724244, HCS topic 0.0.11724376, real swap 0x0150a2... All verifiable on HashScan.
 ```
 
+## Partner prize — Uniswap Foundation
+
+```text
+NewsAlpha integrates Uniswap v3 as an optional AMM venue for its liquidity dimension.
+The provider reads the WBTC/USDC 0.3% pool on Ethereum mainnet (slot0, liquidity,
+token decimals and pool balances) and calls QuoterV2.quoteExactInputSingle for an
+executable price / price-impact quote at the requested trade size.
+
+Defaults are unchanged: the Hedera demo uses Binance for liquidity and SaucerSwap
+for execution. Opt in with LIQUIDITY_PROVIDER=uniswap_v3.
+
+Code:
+- market_intelligence/liquidity/uniswap_v3.py (pool reader + QuoterV2 quote, L139/L226)
+- market_intelligence/app.py (selector, L123)
+- tests/test_liquidity_uniswap_v3.py (mocked RPC + price math)
+- FEEDBACK.md (integration notes and docs feedback)
+
+Run:
+python -m market_intelligence.liquidity.uniswap_v3
+DEMO_EXECUTE=false LIQUIDITY_PROVIDER=uniswap_v3 python -m demo.heartbeat --once
+```
+
 ## Tracks to select
 
 ```text
 Hedera
+Uniswap Foundation
 ```
 
 ## What's next (if the form asks)

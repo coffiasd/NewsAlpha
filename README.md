@@ -96,6 +96,7 @@ every trade.
 | Macro | CoinGecko `/global` + `/coins/markets` |
 | Smart contract | Solidity 0.8.26, Foundry |
 | DEX | SaucerSwap V2 (`exactInput`, 0.30% pool) |
+| Optional AMM venue | Uniswap v3 WBTC/USDC (Ethereum mainnet, read-only pool + QuoterV2) |
 | Chain | Hedera Testnet (chain ID 296, Hashio RPC) |
 | HCS | `hiero-sdk-python` + ECDSA signing patch (`pycryptodome`) |
 | Executor | Foundry `cast` subprocess |
@@ -119,6 +120,30 @@ BTC SELL (score -0.32, quality 0.93)
   -> 23.17 USDC received
   -> HCS sequence 1
 ```
+
+## Uniswap v3 integration (optional)
+
+The liquidity dimension can use the Uniswap v3 **WBTC/USDC 0.3%** pool on
+Ethereum mainnet instead of a CEX order book. The provider reads `slot0`,
+`liquidity`, token decimals and pool balances, then asks QuoterV2 for an
+executable quote at the requested trade size:
+
+```bash
+# print spot, TVL, $1k sell quote and price impact
+python -m market_intelligence.liquidity.uniswap_v3
+
+# run one dry heartbeat with the Uniswap venue
+DEMO_EXECUTE=false LIQUIDITY_PROVIDER=uniswap_v3 python -m demo.heartbeat --once
+```
+
+Defaults are unchanged (`LIQUIDITY_PROVIDER=binance`), and the Hedera execution
+path never depends on Uniswap. This is an additive venue adapter for the BTC
+analysis side, not a replacement for SaucerSwap.
+
+- Provider: [`market_intelligence/liquidity/uniswap_v3.py`](market_intelligence/liquidity/uniswap_v3.py#L139)
+- Selector: [`market_intelligence/app.py`](market_intelligence/app.py#L123)
+- Tests: [`tests/test_liquidity_uniswap_v3.py`](tests/test_liquidity_uniswap_v3.py)
+- Feedback for the Uniswap prize: [`FEEDBACK.md`](FEEDBACK.md)
 
 ## Quickstart
 
