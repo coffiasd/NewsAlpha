@@ -50,12 +50,20 @@ Python, Pydantic, httpx, Solidity, Foundry, Hedera, HCS, HTS, Smart Contract Ser
 https://github.com/coffiasd/NewsAlpha
 ```
 
+## Demo video
+
+```text
+docs/newsalpha-demo.mp4 — 2:02, 1470x900, narrated, subtitles burned in
+Chapters: 0:00 GitHub/flow, 0:49 live run, 1:32 HashScan tx, 1:52 HCS audit
+```
+
 ## Live demo / on-chain evidence
 
 ```text
-HCS topic: https://hashscan.io/testnet/topic/0.0.11724376
-Vault:     https://hashscan.io/testnet/contract/0.0.11724244
-Swap tx:   https://hashscan.io/testnet/transaction/0x0150a23d705a00cc8aa7dc2d62ef4c76484a860b1e27188d5eaf3a1ecc8f8b59
+HCS topic:   https://hashscan.io/testnet/topic/0.0.11724376
+Vault:       https://hashscan.io/testnet/contract/0.0.11724244
+Latest run:  HCS sequence 7 (decision + execution + BTC -> WHBAR mapping)
+Swap tx:     https://hashscan.io/testnet/transaction/0x0150a23d705a00cc8aa7dc2d62ef4c76484a860b1e27188d5eaf3a1ecc8f8b59
 ```
 
 Run locally:
